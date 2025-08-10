@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | MITS Foundation</title>
+  <link rel="shortcut icon" href="assets/images/logos/MITS_Foundation_logo_Compressed.png" type="image/x-icon">
+  <link rel="stylesheet" href="assets/styles/footer.css">
+  <link rel="stylesheet" href="assets/styles/about.css">
+  <link rel="stylesheet" href="assets/styles/nav.css">
+
+  <link rel="stylesheet" href="assets/styles/preloader.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+  <!-- Preloader -->
+  <div class="load-row">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="karthik">
+          <h1>MITS Foundation</h1>
+          <p class="subtitle">Fostering Entrepreneurship and Innovation</p>
+
+          <div class="info-block">
+            <p>Madanapalle Institute of Technology & Science (MITS) has inculcated the culture of entrepreneurship.
+              MITS initiated the incubation centre in the year 2023 with an intention to provide a creative atmosphere,
+              wherein new ideas and projects can flourish. The incubation centre is registered as Madanapalle Institute
+              of Technology and Science Foundation (MITS Foundation), a section 8 company as per the Companies Act,
+              2013.
+              The foundation was registered on 3rd October 2024.
+            </p>
+            <div class="image-block">
+              <img src="assets\images\About\clg1.jpg" alt="MITS Building" class="building-img">
+            </div>
+          </div>
+
+          <div class="content-grid">
+            <div class="image-block">
+              <img src="assets\images\About\clg2.jpg" alt="MITS Building" class="building-img">
+            </div>
+            <div class="text-block">
+              <h2 style="color: var(--primary-color);margin-bottom: 12px;">Purpose and Services</h2>
+              <p>The Foundation is established to offer a platform for staff, students, alumni, and the general public
+                who are aligned with its theme, for the purpose of business incubation and innovation. The center is
+                taking an active role in fostering an entrepreneurial culture and environment for ideating,
+                establishing, and commercializing businesses. It provides working spaces for incubation and offers
+                counseling services on business management and technological solutions.</p>
+            </div>
+          </div>
+
+          <div class="innovation-section">
+            <h2 style="color: var(--primary-color);">Innovation and Commercialization</h2>
+            <p>The approach is intended to help innovators in transforming their ideas into products. It identifies
+              tools, devices, and technology and puts together a network to commercialize the items or services, thereby
+              innovators and entrepreneurs can get benefitted.</p>
+          </div>
+        </div>
+
+        <section class="directors-section">
+          <h2>Our Directors</h2>
+          <p class="directors-subtitle">Meet the visionary leaders behind MITS Foundation</p>
+
+          <div class="directors-grid">
+            <div class="director-card">
+              <div class="director-image">
+                <img src="assets\images\Directors\vijaya_bhaskar_sir.jpg" alt="Director">
+              </div>
+              <h3>Dr. N. Vijaya Bhaskar Choudary</h3>
+              <p>Secretary & Correspondent, MITS</p>
+            </div>
+            <div class="director-card">
+              <div class="director-image">
+                <img src="assets\images\Directors\keerthi_mam.png" alt="Director">
+              </div>
+              <h3>Mrs. N. Keerthi</h3>
+              <p>Executive Director, MITS</p>
+            </div>
+            <div class="director-card">
+              <div class="director-image">
+                <img src="assets\images\Directors\dwaraka_sir.png" alt="Director">
+              </div>
+              <h3>Sri. N. Dwarakanath Naidu</h3>
+              <p>President,RRR Educational Academy, Madanapalle</p>
+            </div>
+          </div>
+          <hr>
+          <h2>Our Facilitators</h2>
+          <p class="directors-subtitle">Meet the dedicated facilitators of MITS Foundation</p>
+
+          <div class="directors-grid">
+            <div class="director-card">
+              <div class="director-image">
+                <img src="assets/images/Directors/principal.jpg" alt="Director">
+              </div>
+              <h3>Dr. C. Yuvaraj</h3>
+              <p>Professor & Principal, MITS</p>
+            </div>
+            <div class="director-card">
+              <div class="director-image">
+                <img src="assets/images/Directors/Thulasiram_sir.jpg" alt="Director">
+              </div>
+              <h3>Dr. R. Thulasiram Naidu</h3>
+              <p>Advisor - R&D & Consultancy, MITS</p>
+            </div>
+          </div>
+          <hr>
+          <h2>Our Mentors</h2>
+          <p class="directors-subtitle">Meet the dedicated mentors guiding the next generation of innovators</p>
+          <div class="mentors-container" id="mentors-container">
+            <!-- Mentor cards will be added here. -->
+          </div>
+          <script>
+            document.addEventListener('DOMContentLoaded', () => {
+              fetch('assets/JSON/mentors.json')
+                .then(response => response.json())
+                .then(mentorsData => {
+                  const mentorsContainer = document.getElementById('mentors-container');
+
+                  mentorsData.mentorsSection.mentors.forEach(mentor => {
+                    const mentorCard = document.createElement('div');
+                    mentorCard.classList.add('mentor-card');
+
+                    const mentorImage = document.createElement('div');
+                    mentorImage.classList.add('mentor-image');
+                    const imgElement = document.createElement('img');
+                    imgElement.src = mentor.image;
+                    imgElement.alt = mentor.name;
+                    imgElement.classList.add('mentor-photo');
+                    mentorImage.appendChild(imgElement);
+
+                    const mentorName = document.createElement('h3');
+                    mentorName.textContent = mentor.name;
+                    mentorCard.appendChild(mentorImage);
+                    mentorCard.appendChild(mentorName);
+
+                    const socialIcons = document.createElement('div');
+                    socialIcons.classList.add('social-icons');
+
+                    const emailIcon = document.createElement('a');
+                    emailIcon.href = `mailto:${mentor.email}`;
+                    emailIcon.innerHTML = '<i class="bi bi-envelope-fill"></i>';
+                    emailIcon.classList.add('email-icon');
+                    emailIcon.title = 'Send Email';
+
+                    // const linkedinIcon = document.createElement('a');
+                    // linkedinIcon.href = mentor.linkedin;
+                    // linkedinIcon.target = '_blank';
+                    // linkedinIcon.innerHTML = '<i class="bi bi-linkedin"></i>';
+                    // linkedinIcon.classList.add('linkedin-icon');
+                    // linkedinIcon.title = 'LinkedIn Profile';
+
+                    socialIcons.appendChild(emailIcon);
+                    // socialIcons.appendChild(linkedinIcon);
+                    mentorCard.appendChild(socialIcons);
+
+                    mentorsContainer.appendChild(mentorCard);
+                  });
+                })
+                .catch(error => console.error('Error fetching mentors data:', error));
+            });
+          </script>
+        </section>
+
+        <!-- <section class="directors-section">
+          <h2>Our Facilitators</h2>
+          <p class="directors-subtitle">Meet the dedicated facilitators of MITS Foundation</p>
+
+          <div class="directors-grid">
+            <div class="director-card">
+              <div class="director-image">
+                <img src="assets/images/Directors/principal.jpg" alt="Director">
+              </div>
+              <h3>Dr. C. Yuvaraj</h3>
+              <p>Professor & Principal, MITS</p>
+            </div>
+            <div class="director-card">
+              <div class="director-image">
+                <img src="assets/images/Directors/Thulasiram_sir.jpg" alt="Director">
+              </div>
+              <h3>Dr. R. Thulasiram Naidu</h3>
+              <p>Advisor - R&D & Consultancy, MITS</p>
+            </div>
+          </div>
+        </section>
+
+
+        <section class="mentors-section">
+          <h2>Our Mentors</h2>
+          <p class="directors-subtitle">Meet the dedicated mentors guiding the next generation of innovators</p>
+          <div class="mentors-container" id="mentors-container">
+          </div>
+          <script>
+            document.addEventListener('DOMContentLoaded', () => {
+              fetch('assets/JSON/mentors.json')
+                .then(response => response.json())
+                .then(mentorsData => {
+                  const mentorsContainer = document.getElementById('mentors-container');
+
+                  mentorsData.mentorsSection.mentors.forEach(mentor => {
+                    const mentorCard = document.createElement('div');
+                    mentorCard.classList.add('mentor-card');
+
+                    const mentorImage = document.createElement('div');
+                    mentorImage.classList.add('mentor-image');
+                    const imgElement = document.createElement('img');
+                    imgElement.src = mentor.image;
+                    imgElement.alt = mentor.name;
+                    imgElement.classList.add('mentor-photo');
+                    mentorImage.appendChild(imgElement);
+
+                    const mentorName = document.createElement('h3');
+                    mentorName.textContent = mentor.name;
+                    mentorCard.appendChild(mentorImage);
+                    mentorCard.appendChild(mentorName);
+
+                    const socialIcons = document.createElement('div');
+                    socialIcons.classList.add('social-icons');
+
+                    const emailIcon = document.createElement('a');
+                    emailIcon.href = `mailto:${mentor.email}`;
+                    emailIcon.innerHTML = '<i class="bi bi-envelope-fill"></i>';
+                    emailIcon.classList.add('email-icon');
+                    emailIcon.title = 'Send Email';
+
+                    const linkedinIcon = document.createElement('a');
+                    linkedinIcon.href = mentor.linkedin;
+                    linkedinIcon.target = '_blank';
+                    linkedinIcon.innerHTML = '<i class="bi bi-linkedin"></i>';
+                    linkedinIcon.classList.add('linkedin-icon');
+                    linkedinIcon.title = 'LinkedIn Profile';
+
+                    socialIcons.appendChild(emailIcon);
+                    socialIcons.appendChild(linkedinIcon);
+                    mentorCard.appendChild(socialIcons);
+
+                    mentorsContainer.appendChild(mentorCard);
+                  });
+                })
+                .catch(error => console.error('Error fetching mentors data:', error));
+            });
+          </script> -->
+        </section>
+
+
+        <div class="container-o">
+
+          <!-- Main Content -->
+          <div class="content-o">
+            <header>
+              <div class="objective" style="display: flex;flex-direction:column;">
+                <h1 style="font-size: 2rem;">Our Objectives</h1>
+                <p style="font-size: 0.9rem;">The main objectives that drive our foundation forward</p>
+              </div>
+            </header>
+
+            <div class="objectives-o">
+              <!-- Objective 1 -->
+              <div class="objective-o objective-left-o">
+                <div class="objective-content-o">
+                  <p>To inspire staff and students to participate in innovation, ideation, and product
+                    development.</p>
+
+                  <div class="icon-container-o-border">
+                    <div class="border-o">
+                      <div class="icon-container-o">
+                        <div class="icon-o">
+                          <img src="assets/images/About/objectives/1.png" alt="objective1">
+                        </div>
+                      </div>
+                    </div>
+                    <svg class="flt_svg" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <filter id="flt_tag_border">
+                          <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+                          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
+                            result="flt_tag_border" />
+                          <feComposite in="SourceGraphic" in2="flt_tag_border" operator="atop" />
+                        </filter>
+                      </defs>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Objective 2 -->
+              <div class="objective-o objective-right-o">
+                <div class="objective-content-o">
+                  <p>To transfer technology-based entrepreneurial knowledge, methodology, and practice and support for
+                    students' creative ideas.</p>
+                  <div class="icon-container-o-border">
+                    <div class="border-o">
+                      <div class="icon-container-o">
+                        <div class="icon-o">
+                          <img src="assets/images/About/objectives/2.png" alt="objective2">
+                        </div>
+                      </div>
+                    </div>
+                    <svg class="flt_svg" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <filter id="flt_tag_border">
+                          <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+                          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
+                            result="flt_tag_border" />
+                          <feComposite in="SourceGraphic" in2="flt_tag_border" operator="atop" />
+                        </filter>
+                      </defs>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Objective 3 -->
+              <div class="objective-o objective-left-o">
+                <div class="objective-content-o">
+                  <p>To educate staff and students about patenting.</p>
+                  <div class="icon-container-o-border">
+                    <div class="border-o">
+                      <div class="icon-container-o">
+                        <div class="icon-o">
+                          <img src="assets/images/About/objectives/3.png" alt="objective3">
+                        </div>
+                      </div>
+                    </div>
+                    <svg class="flt_svg" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <filter id="flt_tag_border">
+                          <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+                          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
+                            result="flt_tag_border" />
+                          <feComposite in="SourceGraphic" in2="flt_tag_border" operator="atop" />
+                        </filter>
+                      </defs>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Objective 4 -->
+              <div class="objective-o objective-right-o">
+                <div class="objective-content-o">
+                  <p>To connect scientific and technology related industries and higher education institutions</p>
+                  <div class="icon-container-o-border">
+                    <div class="border-o">
+                      <div class="icon-container-o">
+                        <div class="icon-o">
+                          <img src="assets/images/About/objectives/4.png" alt="objective4">
+                        </div>
+                      </div>
+                    </div>
+                    <svg class="flt_svg" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <filter id="flt_tag_border">
+                          <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+                          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
+                            result="flt_tag_border" />
+                          <feComposite in="SourceGraphic" in2="flt_tag_border" operator="atop" />
+                        </filter>
+                      </defs>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Objective 5 -->
+              <div class="objective-o objective-left-o">
+                <div class="objective-content-o">
+                  <p>To establish a platform for information exchange and application in real-time research.</p>
+                  <div class="icon-container-o-border">
+                    <div class="border-o">
+                      <div class="icon-container-o">
+                        <div class="icon-o">
+                          <img src="assets/images/About/objectives/5.png" alt="objective5">
+                        </div>
+                      </div>
+                    </div>
+                    <svg class="flt_svg" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <filter id="flt_tag_border">
+                          <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+                          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
+                            result="flt_tag_border" />
+                          <feComposite in="SourceGraphic" in2="flt_tag_border" operator="atop" />
+                        </filter>
+                      </defs>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div class="container-v">
+                <div class="volunteer-section-v">
+                  <div class="info-section-v">
+                    <h2>Volunteer with Us</h2>
+                    <p>Join us in fostering innovation and entrepreneurship by volunteering your time and expertise.
+                      Whether you want to mentor or provide a crucial role in supporting endless learning, making
+                      connections, and building relationships, your involvement can make a difference. Your experience
+                      and expert guidance can help drive meaningful impact and empower the next generation of
+                      innovators.</p>
+                  </div>
+                  <!-- 
+                  <div class="form-section-v">
+                    <form action="https://mits-foundation-fast-api.onrender.com/volunteer/" method="post">
+                      <div class="form-group-v">
+                        <label for="fullName">Full Name:</label>
+                        <input type="text" id="fullName" name="name" required>
+                      </div>
+
+                      <div class="form-group-v">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                      </div>
+
+                      <div class="form-group-v">
+                        <label for="phone">Phone Number:</label>
+                        <input type="tel" id="phone" name="phone_number" required>
+                      </div>
+
+                      <div class="form-group-v">
+                        <label for="interest">Area of Interest:</label>
+                        <input type="text" id="interest" name="area_of_interest" required>
+                      </div>
+
+                      <div class="form-group-v">
+                        <label for="message">Message:</label>
+                        <textarea id="message" name="message" rows="4" required></textarea>
+                      </div>
+
+                      <button class="sub-btn" type="submit">Submit</button>
+                    </form>
+                  </div>
+                   -->
+                </div>
+              </div>
+
+  </main>
+  <script src="assets/JS/components.js" defer></script>
+  <script>
+    window.onload = () => {
+      document.querySelector('.load-row').style.display = "none";
+      const navAbout = document.querySelector('#nav-about');
+      if (navAbout) {
+        navAbout.style.color = '#1a4b8c';
+      }
+    }
+  </script>
+</body>
+
+</html>

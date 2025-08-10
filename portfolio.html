@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | MITS Foundation</title>
+    <link rel="shortcut icon" href="assets/images/logos/MITS_Foundation_logo_Compressed.png" type="image/x-icon">
+    <link rel="stylesheet" href="assets/styles/portfolio.css">
+    <link rel="stylesheet" href="assets/styles/nav.css">
+    <link rel="stylesheet" href="assets/styles/footer.css">
+    <link rel="stylesheet" href="assets/styles/preloader.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div class="load-row">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <section class="raising-stars" id="portfolio">
+        <h1 style="color: var(--primary-color);">Our Rising Stars</h1>
+        <div class="companies-slider">
+            <div class="company-logos" id="company-logos">
+                <!-- Company logos will be loaded here -->
+            </div>
+            <div class="slider-dots" id="slider-dots">
+                <!-- Dots will be loaded here -->
+            </div>
+        </div>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                fetch('assets/JSON/portfolio.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const portfolioSlider = document.getElementById('company-logos');
+                        const portfolioDots = document.getElementById('slider-dots');
+
+                        data.portfolio.forEach((item, index) => {
+                            // Create and append image elements
+                            const img = document.createElement('img');
+                            img.src = item.src;
+                            img.alt = item.alt;
+                            img.className = 'company-logo-p';
+                            portfolioSlider.appendChild(img);
+
+                            // Create and append dot elements
+                            const dot = document.createElement('span');
+                            dot.className = 'dot';
+                            if (index === 0) {
+                                dot.classList.add('active');
+                            }
+                            dot.addEventListener('click', () => {
+                                currentIndex = index;
+                                showSlide(currentIndex);
+                                clearInterval(slideInterval);
+                                slideInterval = setInterval(nextSlide, 3500);
+                            });
+                            portfolioDots.appendChild(dot);
+                        });
+
+                        // Initialize the slider
+                        let currentIndex = 0;
+                        const slides = document.querySelectorAll('.company-logo-p');
+                        const dots = document.querySelectorAll('.dot');
+
+                        function showSlide(index) {
+                            slides.forEach((slide, i) => {
+                                slide.style.display = i === index ? 'block' : 'none';
+                                dots[i].classList.toggle('active', i === index);
+                            });
+                        }
+
+                        function nextSlide() {
+                            currentIndex = (currentIndex + 1) % slides.length;
+                            showSlide(currentIndex);
+                        }
+
+                        showSlide(currentIndex);
+                        let slideInterval = setInterval(nextSlide, 3500);
+                    })
+                    .catch(error => console.error('Error loading portfolio:', error));
+            });
+        </script>
+    </section>
+
+    <section class="esteemed-partner">
+        <h1 style="color: var(--primary-color); margin-top: 0px;">MSME - Host Institute</h1>
+        <p></p>
+        <div class="partner-logo">
+            <img src="assets\images\logos\MSME_logo.jpeg" alt="MSME">
+        </div>
+    </section>
+
+    <section class="incubated-companies" id="incubated-companies">
+        <h2 style="color: var(--primary-color);">Incubated Companies</h2>
+        <p class="subtitle">Raising stars of our incubation center</p>
+
+        <div class="companies-container" id="companies-container">
+            <!-- Companies will be added here -->
+        </div>
+
+        <!-- Fetch companies.json -->
+        <script>
+            fetch('assets/JSON/companies.json')
+                .then(response => response.json())
+                .then(data => {
+                    companies = data.companies;
+                    renderCompanies();
+                })
+                .catch(error => console.error('Error loading companies:', error));
+
+            function renderCompanies() {
+                const companiesContainer = document.querySelector('.companies-container');
+                companiesContainer.innerHTML = '';
+                const start = currentIndex * companiesPerPage;
+                const end = start + companiesPerPage;
+                const companiesToShow = companies.slice(start, end);
+
+                companiesToShow.forEach(company => {
+                    const companyCard = document.createElement('div');
+                    companyCard.classList.add('company-card');
+                    companyCard.innerHTML = `
+                    <div class="company-logo">
+                        <img src="${company.logo}" alt="${company.name}">
+                        </div>
+                        <div class="company-info">
+                            <h3>${company.name}</h3>
+                            <p>${company.description}</p>
+                            <button class="know-more" onclick="knowMore('${company.buttonLink}')">Know More</button>
+                            </div>
+                            `;
+                    companiesContainer.appendChild(companyCard);
+                });
+            }
+
+            function knowMore(url) {
+                try {
+                    if (url != null && url != '' && url != '#') {
+                        window.open(url, '_blank');
+                    } else {
+                        throw new Error('Invalid URL');
+                    }
+                } catch (error) {
+                    console.error('Error opening URL:', error);
+                }
+            }
+
+            // Button functionalities for .navigation  
+            let companies = [];
+            let currentIndex = 0;
+            const companiesPerPage = 4;
+
+            document.addEventListener('DOMContentLoaded', function () {
+                const prevButton = document.querySelector('.nav-btn.prev');
+                const nextButton = document.querySelector('.nav-btn.next');
+                const companiesContainer = document.querySelector('.companies-container');
+                prevButton.addEventListener('click', function () {
+                    if (currentIndex > 0) {
+                        currentIndex--;
+                    } else {
+                        currentIndex = Math.ceil(companies.length / companiesPerPage) - 1; // Set to the last page
+                    }
+                    renderCompanies();
+                    companiesContainer.scrollIntoView({ behavior: 'smooth' });
+
+                });
+
+                nextButton.addEventListener('click', function () {
+                    if ((currentIndex + 1) * companiesPerPage < companies.length) {
+                        currentIndex++;
+                    } else {
+                        currentIndex = 0;
+                    }
+                    renderCompanies();
+                    companiesContainer.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        </script>
+
+        <div class="navigation">
+            <button class="nav-btn prev"><i class="fas fa-arrow-left"></i></button>
+            <button class="nav-btn next"><i class="fas fa-arrow-right"></i></button>
+        </div>
+    </section>
+
+    <section class="success-stories-s">
+        <h1>Success Stories</h1>
+        <p class="subtitle-s">Empowering Entrepreneurs, Inspiring Success</p>
+        <div class="cards-container-s">
+            <!-- Success Stories will be loaded here -->
+        </div>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                fetch('assets/JSON/success_stories.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const container = document.querySelector('.cards-container-s');
+                        data.successStories.forEach(story => {
+                            const card = document.createElement('div');
+                            card.classList.add('card-s');
+                            card.innerHTML = `
+                            <div class="company-logo-s">
+                                <img src="${story.companyLogo}" alt="Company Logo">
+                            </div>
+                            <p class="testimonial-s">${story.testimonial}</p>
+                            <div class="author-s">
+                                <img src="${story.authorImage}" alt="${story.authorName}" class="author-image-s">
+                                <div class="author-info-s">
+                                    <h3>${story.authorName}</h3>
+                                    <p>${story.authorTitle}</p>
+                                </div>
+                            </div>
+                        `;
+                            container.appendChild(card);
+                        });
+                    });
+            });
+        </script>
+    </section>
+
+    <script src="assets/JS/components.js" defer></script>
+    <script>
+        window.onload = () => {
+            document.querySelector('.load-row').style.display = "none";
+            const navPortfolio = document.querySelector('#nav-portfolio');
+            if (navPortfolio) {
+                navPortfolio.style.color = '#1a4b8c';
+            }
+        }
+    </script>
+
+</body>
+
+</html>
